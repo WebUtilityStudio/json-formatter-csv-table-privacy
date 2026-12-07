@@ -13,4 +13,4 @@
 - Homepage: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/
 - Privacy Policy: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/privacy.html
 - Feedback / Uninstall: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/uninstall.html
-- YouTube Channel: https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA
+- YouTube Channel: https://www.youtube.com/@webutilitystudio

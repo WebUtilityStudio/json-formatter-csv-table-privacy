@@ -18,4 +18,4 @@ When `ENABLE_PAYWALL` is disabled (Early Access), zero network calls are made. I
 
 ## 5. Links
 - Project Home: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/
-- YouTube Channel: https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA
+- YouTube Channel: https://www.youtube.com/@webutilitystudio
