@@ -1,0 +1,16 @@
+# JSON Formatter, Viewer & CSV Table
+> Chrome Manifest V3 extension by WebUtilityStudio for 100% local JSON formatting, virtualized tree exploration, nested object/array flattening, and offline CSV or Excel (.xlsx) export.
+
+## Key Capabilities
+- **Auto Page Formatter**: Automatically detects raw JSON endpoints in Chrome and mounts a Shadow DOM viewer (`[Formatted JSON | Tree View | Table View | Raw]`) with zero layout blocking on 5–15 MB payloads.
+- **JSON Studio (`studio.html`)**: Dual-pane local workspace featuring drag-and-drop single or batch `.json` files, Beautify (2/4 spaces), Minify, Word Wrap toggle, and exact line/column syntax error pinpointing.
+- **Tree Viewer**: Virtualized expandable hierarchy with key/value search, `Expand All`, `Collapse All`, and 1-click `JSONPath` / value copying.
+- **Table & Column Editor**: Automatic root array detection, configurable flattening depth, array strategies (`JSON String`, `Expand Rows`, `Indexed Columns`, `Join Primitives`), visual column hiding/aliasing/reordering, and `Saved Schemas` stored in `chrome.storage.local`.
+- **Offline Exports**: RFC 4180 CSV (Comma/Semicolon/Tab + Excel UTF-8 BOM) and native Excel `.xlsx` via bundled MIT-licensed `write-excel-file`.
+- **Zero Server Architecture**: Zero external CDNs, zero telemetry, minimal `storage` permission.
+
+## Links
+- Homepage: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/
+- Privacy Policy: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/privacy.html
+- Feedback / Uninstall: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/uninstall.html
+- YouTube Channel: https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA

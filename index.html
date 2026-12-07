@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Formatter, Viewer &amp; CSV Table — WebUtilityStudio</title>
+    <meta
+      name="description"
+      content="Local browser JSON formatter, interactive tree viewer, and CSV or Excel table converter for nested API data and offline files."
+    />
+    <link rel="canonical" href="https://webutilitystudio.github.io/json-formatter-csv-table-privacy/" />
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --subtle: #f8fafc;
+        --border: #cbd5e1;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #059669;
+        --accent-hover: #047857;
+        --mint: #ecfdf5;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 36px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 20px 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand svg { width: 44px; height: 44px; flex-shrink: 0; }
+      .brand h1 { margin: 0; font-size: 20px; font-weight: 800; }
+      .brand p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+      nav { display: flex; gap: 12px; flex-wrap: wrap; }
+      nav a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        background: var(--subtle);
+        border: 1px solid var(--border);
+      }
+      nav a.primary {
+        background: var(--accent);
+        border-color: var(--accent-hover);
+        color: #ffffff;
+      }
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 32px;
+        margin-bottom: 24px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .hero h2 { margin: 0 0 10px; font-size: 28px; line-height: 1.25; }
+      .hero p { margin: 0; font-size: 16px; color: var(--muted); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; font-size: 14px; color: var(--muted); }
+      .faq {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+        margin-bottom: 24px;
+      }
+      .faq h2 { margin: 0 0 16px; font-size: 20px; }
+      .faq-item { padding: 12px 0; border-top: 1px solid var(--border); }
+      .faq-item:first-of-type { border-top: none; padding-top: 0; }
+      .faq-item h3 { margin: 0 0 4px; font-size: 15px; }
+      .faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+      footer {
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "JSON Formatter, Viewer & CSV Table",
+            "operatingSystem": "Chrome",
+            "applicationCategory": "DeveloperApplication",
+            "publisher": {
+              "@type": "Organization",
+              "name": "WebUtilityStudio",
+              "url": "https://webutilitystudio.github.io/json-formatter-csv-table-privacy/",
+              "sameAs": [
+                "https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA"
+              ]
+            },
+            "description": "Local browser JSON formatter, interactive tree viewer, and CSV or Excel table converter for nested API data and offline files.",
+            "featureList": [
+              "Automatic Shadow DOM formatting for raw JSON pages",
+              "Virtualized syntax highlighting and tree viewer for 5-15 MB files",
+              "Deep nested object and array flattening to CSV and Excel (.xlsx)",
+              "Visual Column Editor with aliases and Saved Schemas",
+              "100% local processing with zero external server uploads"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does my JSON data ever leave the browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every parsing, tree inspection, flattening, CSV generation, and Excel .xlsx export runs 100% locally inside Chrome."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Excel UTF-8 BOM prevent garbled characters?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enabling Excel UTF-8 prepends a standard UTF-8 Byte Order Mark so Microsoft Excel opens Cyrillic, accented, and Unicode characters properly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can nested arrays inside objects become separate spreadsheet rows?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Choose Expand Rows under Nested Arrays in Table & Column Editor to unwind nested items across rows while repeating parent columns."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="48" height="48" rx="11.5" fill="#059669" />
+            <path d="M15 12L11 14.5V20.5L7.5 24L11 27.5V33.5L15 36" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M33 12L37 14.5V20.5L40.5 24L37 27.5V33.5L33 36" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="18" y="15.5" width="12" height="3.8" rx="1.8" fill="#FFFFFF" />
+            <rect x="18" y="22.1" width="12" height="3.8" rx="1.8" fill="#A7F3D0" />
+            <rect x="18" y="28.7" width="12" height="3.8" rx="1.8" fill="#A7F3D0" />
+          </svg>
+          <div>
+            <h1>JSON Formatter, Viewer &amp; CSV Table</h1>
+            <p>WebUtilityStudio · Manifest V3 Chrome Extension</p>
+          </div>
+        </div>
+        <nav>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="uninstall.html">Feedback</a>
+          <a href="https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="llms.txt" class="primary">llms.txt</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="pill">100% Local Processing · Zero Telemetry</span>
+        <h2>Format raw JSON pages, explore deep trees, and export clean CSV or Excel tables.</h2>
+        <p>
+          Built for speed on 5–15 MB payloads with viewport virtualization, nested object flattening,
+          visual column aliasing, saved schemas, and offline XLSX generation.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h3>Auto Page Formatter</h3>
+          <p>Detects raw JSON responses in Chrome and switches cleanly between Formatted JSON, Tree View, Table View, and Raw.</p>
+        </article>
+        <article class="card">
+          <h3>Table &amp; Column Editor</h3>
+          <p>Flatten nested objects, expand child arrays into rows, rename column aliases, reorder headers, and save reusable schemas.</p>
+        </article>
+        <article class="card">
+          <h3>Clean CSV &amp; Excel (.xlsx)</h3>
+          <p>Export RFC 4180 CSV with comma, semicolon, or tab delimiters plus Excel UTF-8 BOM or native .xlsx workbooks offline.</p>
+        </article>
+      </section>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Does my JSON data ever leave the browser?</h3>
+          <p>No. Every parsing, tree inspection, flattening, CSV generation, and Excel .xlsx export runs 100% locally inside Chrome.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does Excel UTF-8 BOM prevent garbled characters?</h3>
+          <p>Enabling Excel UTF-8 prepends a standard UTF-8 Byte Order Mark so Microsoft Excel opens Cyrillic, accented, and Unicode characters properly.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can nested arrays inside objects become separate spreadsheet rows?</h3>
+          <p>Yes. Choose Expand Rows under Nested Arrays in Table &amp; Column Editor to unwind nested items across rows while repeating parent columns.</p>
+        </div>
+      </section>
+
+      <footer>
+        WebUtilityStudio · <a href="privacy.html">Privacy Policy</a> · <a href="PRIVACY.md">PRIVACY.md</a> · <a href="uninstall.html">Uninstall Feedback</a> · <a href="https://www.youtube.com/channel/UCldIDpcExVdxWv-Wg-YnRtA" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+      </footer>
+    </div>
+  </body>
+</html>

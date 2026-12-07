@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webutilitystudio.github.io/json-formatter-csv-table-privacy/sitemap.xml
